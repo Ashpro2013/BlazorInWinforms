@@ -1,0 +1,19 @@
+using Microsoft.AspNetCore.Components.WebView.WindowsForms;
+using Microsoft.Extensions.DependencyInjection;
+using MudBlazor.Services;
+namespace BlazorInWinforms;
+
+public partial class Form1 : Form
+{
+    public Form1()
+    {
+        InitializeComponent();
+        var services = new ServiceCollection();
+        services.AddWindowsFormsBlazorWebView();
+        services.AddMudServices();
+        services.AddScoped<ICounterService, CounterService>();
+        blazorWebView1.HostPage = "wwwroot\\index.html";
+        blazorWebView1.Services = services.BuildServiceProvider();
+        blazorWebView1.RootComponents.Add<Counter>("#app");
+    }
+}

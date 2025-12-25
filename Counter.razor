@@ -1,0 +1,18 @@
+﻿@inject ICounterService api
+<h3>Counter</h3>
+<MudThemeProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudText>Current Count :@currentCount</MudText>
+
+<MudFab Color="Color.Info" StartIcon="@Icons.Material.Filled.Add" Size="Size.Small" OnClick="IncrimentCount" />
+
+@code {
+    int currentCount = 0;
+
+    void IncrimentCount()
+    {
+        currentCount = api.IncrementCounter(currentCount);
+        StateHasChanged();
+    }
+}
