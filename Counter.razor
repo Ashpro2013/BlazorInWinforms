@@ -6,6 +6,7 @@
 <MudText>Current Count :@currentCount</MudText>
 
 <MudFab Color="Color.Info" StartIcon="@Icons.Material.Filled.Add" Size="Size.Small" OnClick="IncrimentCount" />
+<MudFab Color="Color.Error" StartIcon="@Icons.Material.Filled.Grain" Size="Size.Small" OnClick="ShowMessages" />
 
 @code {
     int currentCount = 0;
@@ -14,5 +15,9 @@
     {
         currentCount = api.IncrementCounter(currentCount);
         StateHasChanged();
+    }
+    void ShowMessages()
+    {
+        api.OpenWindowsDialog(currentCount);
     }
 }
